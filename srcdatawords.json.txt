@@ -1,0 +1,22 @@
+[
+  { "id": 1, "word": "chleb", "imageUrl": "https://openmoji.org/data/color/svg/1F35E.svg" },
+  { "id": 2, "word": "ręka", "imageUrl": "https://openmoji.org/data/color/svg/1F590.svg" },
+  { "id": 3, "word": "pies", "imageUrl": "https://openmoji.org/data/color/svg/1F436.svg" },
+  { "id": 4, "word": "kot", "imageUrl": "https://openmoji.org/data/color/svg/1F431.svg" },
+  { "id": 5, "word": "jabłko", "imageUrl": "https://openmoji.org/data/color/svg/1F34E.svg" },
+  { "id": 6, "word": "dom", "imageUrl": "https://openmoji.org/data/color/svg/1F3E0.svg" },
+  { "id": 7, "word": "samochód", "imageUrl": "https://openmoji.org/data/color/svg/1F697.svg" },
+  { "id": 8, "word": "książka", "imageUrl": "https://openmoji.org/data/color/svg/1F4D6.svg" },
+  { "id": 9, "word": "słońce", "imageUrl": "https://openmoji.org/data/color/svg/2600.svg" },
+  { "id": 10, "word": "księżyc", "imageUrl": "https://openmoji.org/data/color/svg/1F319.svg" },
+  { "id": 11, "word": "ryba", "imageUrl": "https://openmoji.org/data/color/svg/1F41F.svg" },
+  { "id": 12, "word": "kwiat", "imageUrl": "https://openmoji.org/data/color/svg/1F33C.svg" },
+  { "id": 13, "word": "krzesło", "imageUrl": "https://openmoji.org/data/color/svg/1F6CB.svg" },
+  { "id": 14, "word": "stół", "imageUrl": "https://openmoji.org/data/color/svg/1F6D1.svg" },
+  { "id": 15, "word": "telefon", "imageUrl": "https://openmoji.org/data/color/svg/1F4F1.svg" },
+  { "id": 16, "word": "komputer", "imageUrl": "https://openmoji.org/data/color/svg/1F5A5.svg" },
+  { "id": 17, "word": "rower", "imageUrl": "https://openmoji.org/data/color/svg/1F6B2.svg" },
+  { "id": 18, "word": "piłka", "imageUrl": "https://openmoji.org/data/color/svg/26BD.svg" },
+  { "id": 19, "word": "czapka", "imageUrl": "https://openmoji.org/data/color/svg/1F9E2.svg" },
+  { "id": 20, "word": "but", "imageUrl": "https://openmoji.org/data/color/svg/1F45F.svg" }
+]

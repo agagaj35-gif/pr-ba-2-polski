@@ -1,0 +1,39 @@
+import React, { useState } from "react";
+import MenuScreen from "./components/MenuScreen";
+import GameScreen from "./components/GameScreen";
+import wordsData from "./data/words.json";
+
+function App() {
+  const [screen, setScreen] = useState("menu");
+  const [difficulty, setDifficulty] = useState("MEDIUM");
+  const [timerEnabled, setTimerEnabled] = useState(false);
+  const [timerSeconds, setTimerSeconds] = useState(60);
+
+  const startGame = (diff, timerOn, seconds) => {
+    setDifficulty(diff);
+    setTimerEnabled(timerOn);
+    setTimerSeconds(seconds);
+    setScreen("game");
+  };
+
+  const backToMenu = () => setScreen("menu");
+
+  return (
+    <>
+      {screen === "menu" && (
+        <MenuScreen onStart={startGame} />
+      )}
+      {screen === "game" && (
+        <GameScreen
+          wordsData={wordsData}
+          difficulty={difficulty}
+          timerEnabled={timerEnabled}
+          timerSeconds={timerSeconds}
+          onFinish={backToMenu}
+        />
+      )}
+    </>
+  );
+}
+
+export default App;

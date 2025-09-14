@@ -1,0 +1,30 @@
+import React from "react";
+
+export default function CardView({ card, onClick }) {
+  return (
+    <div
+      onClick={onClick}
+      style={{
+        width: 80,
+        height: 80,
+        margin: 4,
+        border: "1px solid #333",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        cursor: "pointer",
+        backgroundColor: card.isRevealed ? "#fff" : "#ccc"
+      }}
+    >
+      {card.isRevealed ? (
+        card.isWord ? (
+          <span>{card.word}</span>
+        ) : (
+          <img src={card.imageUrl} alt={card.word} style={{ maxWidth: "100%", maxHeight: "100%" }} />
+        )
+      ) : (
+        <span>?</span>
+      )}
+    </div>
+  );
+}

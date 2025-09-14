@@ -1,0 +1,85 @@
+import React, { useState, useEffect } from "react";
+import CardView from "./CardView";
+
+export default function GameScreen({ wordsData, difficulty, timerEnabled, timerSeconds, onFinish }) {
+  const [score, setScore] = useState(0);
+  const [cards, setCards] = useState([]);
+  const [openCards, setOpenCards] = useState([]);
+  const [matchedIds, setMatchedIds] = useState([]);
+  const [timeLeft, setTimeLeft] = useState(timerSeconds);
+
+  useEffect(() => {
+    const pairCount = difficulty === "EASY" ? 5 : difficulty === "MEDIUM" ? 10 : 20;
+    const selectedWords = wordsData.slice(0, pairCount);
+    const newCards = [];
+    selectedWords.forEach((w) => {
+      newCards.push({ ...w, isWord: true, isRevealed: false });
+      newCards.push({ ...w, isWord: false, isRevealed: false });
+    });
+    setCards(shuffleArray(newCards));
+  }, [wordsData, difficulty]);
+
+  useEffect(() => {
+    if (timerEnabled && timeLeft > 0) {
+      const timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
+      return () => clearTimeout(timer);
+    } else if (timerEnabled && timeLeft === 0) {
+      alert("Czas minął! Twój wynik: " + score);
+      onFinish();
+    }
+  }, [timeLeft, timerEnabled, score, onFinish]);
+
+  const handleCardClick = (index) => {
+    if (openCards.includes(index) || matchedIds.includes(cards[index].id)) return;
+    const newCards = [...cards];
+    newCards[index].isRevealed = true;
+    setCards(newCards);
+    const newOpen = [...openCards, index];
+    setOpenCards(newOpen);
+
+    if (newOpen.length === 2) {
+      const first = newCards[newOpen[0]];
+      const second = newCards[newOpen[1]];
+      if (first.id === second.id && first.isWord !== second.isWord) {
+        setScore(score + 10);
+        setMatchedIds([...matchedIds, first.id]);
+      } else {
+        setScore(score - 2);
+        setTimeout(() => {
+          const tempCards = [...newCards];
+          tempCards[newOpen[0]].isRevealed = false;
+          tempCards[newOpen[1]].isRevealed = false;
+          setCards(tempCards);
+        }, 1000);
+      }
+      setOpenCards([]);
+    }
+  };
+
+  return (
+    <div style={{ padding: 20, textAlign: "center" }}>
+      <h2>Punkty: {score}</h2>
+      {timerEnabled && <h3>Czas: {timeLeft}s</h3>}
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center" }}>
+        {cards.map((c, idx) => (
+          <CardView key={idx} card={c} onClick={() => handleCardClick(idx)} />
+        ))}
+      </div>
+      {matchedIds.length === cards.length / 2 && (
+        <div>
+          <h2>Gratulacje! Twój wynik: {score}</h2>
+          <button onClick={onFinish}>Menu</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}

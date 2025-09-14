@@ -1,0 +1,48 @@
+import React, { useState } from "react";
+
+export default function MenuScreen({ onStart }) {
+  const [difficulty, setDifficulty] = useState("MEDIUM");
+  const [timerEnabled, setTimerEnabled] = useState(false);
+  const [seconds, setSeconds] = useState(60);
+
+  return (
+    <div style={{ padding: 20, textAlign: "center" }}>
+      <h1>Word Pairs Game</h1>
+
+      <h3>Poziom trudności</h3>
+      <button onClick={() => setDifficulty("EASY")}>Łatwy</button>
+      <button onClick={() => setDifficulty("MEDIUM")}>Średni</button>
+      <button onClick={() => setDifficulty("HARD")}>Trudny</button>
+
+      <div style={{ marginTop: 20 }}>
+        <label>
+          <input
+            type="checkbox"
+            checked={timerEnabled}
+            onChange={(e) => setTimerEnabled(e.target.checked)}
+          />{" "}
+          Limit czasowy
+        </label>
+        {timerEnabled && (
+          <div>
+            <input
+              type="number"
+              value={seconds}
+              onChange={(e) => setSeconds(parseInt(e.target.value))}
+              min={10}
+              max={300}
+            />{" "}
+            sekund
+          </div>
+        )}
+      </div>
+
+      <button
+        style={{ marginTop: 20 }}
+        onClick={() => onStart(difficulty, timerEnabled, seconds)}
+      >
+        Start
+      </button>
+    </div>
+  );
+}
